@@ -5,6 +5,8 @@ computer, then connect from a phone, tablet, or another computer using only a
 browser. Files are transferred directly over the local Wi-Fi/LAN; they are not
 uploaded to a cloud service.
 
+Source code and releases: [github.com/kvnsai/pocketbeam](https://github.com/kvnsai/pocketbeam)
+
 ## Before you begin
 
 - Use Python 3.11 or newer on Linux or macOS.
@@ -15,7 +17,14 @@ uploaded to a cloud service.
 
 ## Install
 
-Open a terminal in the PocketBeam directory and run:
+Download PocketBeam from the [GitHub repository](https://github.com/kvnsai/pocketbeam):
+
+```bash
+git clone https://github.com/kvnsai/pocketbeam.git
+cd pocketbeam
+```
+
+Then run the installer:
 
 ```bash
 chmod +x install.sh
