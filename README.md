@@ -193,4 +193,12 @@ The installed copy is also available at
   encryption.
 
 For project internals, architecture, and development instructions, see
-[DEVELOPMENT.md](DEVELOPMENT.md).
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+For release and distribution packaging, see:
+
+- [Developer documentation](docs/README.md)
+- [Installer ZIP packaging](docs/PACKAGING.md)
+- [Debian package creation](docs/PACKAGING_DEB.md)
+- [RPM package creation](docs/PACKAGING_RPM.md)
+- [Containerized DEB/RPM builds](docs/PACKAGING_CONTAINERS.md)
