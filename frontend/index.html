@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketBeam</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">LOCAL NETWORK · PRIVATE TRANSFER</div>
+      <h1>PocketBeam</h1>
+      <p class="muted">Transfer files directly between devices on the same Wi-Fi.</p>
+    </header>
+
+    <section class="card" id="serverCard">
+      <div class="card-heading">
+        <h2>Connect to server</h2>
+        <span class="pill" id="serverState">Checking…</span>
+      </div>
+      <p class="muted">On the server computer, open the loopback address shown in the terminal to view the pairing token. On another device, scan the QR code or open the laptop's LAN URL.</p>
+      <div id="adminPanel" class="hidden">
+        <div class="connect-grid">
+          <div>
+            <label>Pairing token</label>
+            <div class="token-row">
+              <strong id="pairingToken">--------</strong>
+              <button class="secondary" id="copyToken">Copy</button>
+            </div>
+            <p class="muted small" id="tokenExpiry"></p>
+          </div>
+          <div id="qrPanel" class="qr-panel">
+            <img id="pairingQr" alt="QR code for connecting a client" width="180" height="180">
+            <a id="clientUrl" target="_blank" rel="noreferrer">Open client page</a>
+            <p class="muted small">Scan to enter the code and connect automatically.</p>
+          </div>
+        </div>
+        <div id="serverSessionControls" class="session-controls hidden">
+          <span class="muted small">A client session is active.</span>
+          <button class="danger secondary" id="serverDisconnectButton">Stop client session</button>
+        </div>
+        <hr>
+        <div class="server-upload">
+          <h2>Share files from this server</h2>
+          <label for="serverFileInput">Choose one or more files to make available to the client</label>
+          <input type="file" id="serverFileInput" multiple>
+          <button id="serverUploadButton">Add files to shared storage</button>
+          <div class="progress-track"><div id="serverProgressBar"></div></div>
+          <p class="muted small" id="serverUploadMessage"></p>
+          <hr>
+          <label for="serverDirectoryInput">Choose a directory to compress and share as a ZIP archive</label>
+          <input type="file" id="serverDirectoryInput" webkitdirectory directory multiple>
+          <button class="secondary" id="serverDirectoryButton">Compress and share directory</button>
+          <p class="muted small" id="serverDirectoryMessage"></p>
+        </div>
+        <hr>
+        <div class="card-heading">
+          <h2>Shared files on server</h2>
+          <button class="secondary" id="serverRefreshButton">Refresh</button>
+        </div>
+        <div class="bulk-actions">
+          <label class="select-all"><input type="checkbox" id="serverSelectAll"> Select all</label>
+          <button class="secondary" id="serverDownloadSelected">Download selected</button>
+          <button class="danger secondary" id="serverDeleteSelected">Delete selected</button>
+        </div>
+        <ul id="serverFileList" class="file-list"></ul>
+      </div>
+      <div id="clientPanel">
+        <label for="pairToken">Pairing token</label>
+        <div class="inline">
+          <input id="pairToken" maxlength="9" placeholder="XXXX-XXXX" autocomplete="one-time-code">
+          <button id="pairButton">Connect</button>
+        </div>
+        <p class="muted small" id="pairMessage"></p>
+      </div>
+    </section>
+
+    <section class="card hidden" id="transferPanel">
+      <div class="card-heading">
+        <h2>File transfer</h2>
+        <span class="pill online">Connected</span>
+      </div>
+      <label for="fileInput">Choose one or more files to send to the server</label>
+      <input type="file" id="fileInput" multiple>
+      <button id="uploadButton">Upload files</button>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p class="muted small" id="uploadMessage"></p>
+      <hr>
+      <div class="card-heading">
+        <h2>Available files</h2>
+        <button class="secondary" id="refreshButton">Refresh</button>
+      </div>
+      <div class="bulk-actions">
+        <label class="select-all"><input type="checkbox" id="selectAll"> Select all</label>
+        <button class="secondary" id="downloadSelected">Download selected</button>
+        <button class="danger secondary" id="deleteSelected">Delete selected</button>
+      </div>
+      <ul id="fileList" class="file-list"></ul>
+      <button class="danger secondary" id="disconnectButton">Disconnect</button>
+    </section>
+
+    <footer>Files are transferred over your local network. Keep the server running during transfers.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
