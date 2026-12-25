@@ -25,7 +25,7 @@ Build from the repository parent:
 ```bash
 VERSION=1.0.0
 rm -rf /tmp/pocketbeam
-cp -a pocketbeam /tmp/pocketbeam
+cp -a /src /tmp/pocketbeam
 tar \
   --exclude=.git \
   --exclude=.venv \
