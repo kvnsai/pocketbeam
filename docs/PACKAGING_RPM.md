@@ -24,8 +24,16 @@ Build from the repository parent:
 
 ```bash
 VERSION=1.0.0
-tar --exclude=.git --exclude=.venv --exclude=storage \
-  -czf "$HOME/rpmbuild/SOURCES/pocketbeam-${VERSION}.tar.gz" pocketbeam
+rm -rf /tmp/pocketbeam
+cp -a pocketbeam /tmp/pocketbeam
+tar \
+  --exclude=.git \
+  --exclude=.venv \
+  --exclude=storage \
+  --exclude=dist \
+  --exclude='__pycache__' \
+  -czf "$HOME/rpmbuild/SOURCES/pocketbeam-${VERSION}.tar.gz" \
+  -C /tmp pocketbeam
 ```
 
 ## 2. Create the spec file

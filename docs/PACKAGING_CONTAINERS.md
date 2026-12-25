@@ -95,9 +95,16 @@ dnf install -y rpm-build rpmdevtools tar python3
 rpmdev-setuptree
 
 cd /tmp
-tar --exclude=.git --exclude=.venv --exclude=storage \
+rm -rf /tmp/pocketbeam
+cp -a /src /tmp/pocketbeam
+tar \
+  --exclude=.git \
+  --exclude=.venv \
+  --exclude=storage \
+  --exclude=dist \
+  --exclude='__pycache__' \
   -czf "$HOME/rpmbuild/SOURCES/pocketbeam-1.0.0.tar.gz" \
-  -C /src/.. pocketbeam
+  -C /tmp pocketbeam
 ```
 
 Create the spec using [PACKAGING_RPM.md](PACKAGING_RPM.md), copy it to
