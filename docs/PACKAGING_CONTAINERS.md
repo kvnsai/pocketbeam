@@ -101,6 +101,7 @@ tar \
   --exclude=.git \
   --exclude=.venv \
   --exclude=storage \
+  --exclude=uploads \
   --exclude=dist \
   --exclude='__pycache__' \
   -czf "$HOME/rpmbuild/SOURCES/pocketbeam-1.0.0.tar.gz" \
@@ -117,6 +118,28 @@ exit
 ```
 
 ## Build both packages non-interactively
+
+The repository scripts accept the release version and write artifacts to
+`dist/` inside the repository:
+
+```bash
+podman run --rm \
+  -v "$PWD:/src:ro,Z" \
+  -v "$PWD/dist:/dist:Z" \
+  ubuntu:24.04 bash -c '
+    apt-get update &&
+    apt-get install -y dpkg-dev python3 python3-venv &&
+    /src/packaging/build-deb.sh 1.0.0
+  '
+
+podman run --rm \
+  -v "$PWD:/src:ro,Z" \
+  -v "$PWD/dist:/dist:Z" \
+  fedora:latest bash -c '
+    dnf install -y rpm-build rpmdevtools python3 &&
+    /src/packaging/build-rpm.sh 1.0.0
+  '
+```
 
 For automation, create two shell scripts that contain the commands above and
 invoke containers without `-it`:

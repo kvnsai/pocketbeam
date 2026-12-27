@@ -35,6 +35,19 @@ archive.
 
 ## 2. Create the ZIP
 
+The repository includes a script that performs the archive and checksum steps:
+
+```bash
+./packaging/build-zip.sh 1.0.0
+```
+
+The required argument is the release version. The output is:
+
+- `dist/pocketbeam-1.0.0-installer.zip`
+- `dist/pocketbeam-1.0.0-installer.zip.sha256`
+
+The manual form is:
+
 From the parent directory of the repository:
 
 ```bash
@@ -43,6 +56,7 @@ zip -r "pocketbeam-${VERSION}-installer.zip" pocketbeam \
   -x 'pocketbeam/.venv/*' \
      'pocketbeam/.git/*' \
      'pocketbeam/storage/*' \
+     'pocketbeam/uploads/*' \
      'pocketbeam/__pycache__/*' \
      'pocketbeam/**/__pycache__/*'
 ```

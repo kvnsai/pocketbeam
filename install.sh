@@ -25,16 +25,29 @@ if ! "$python_command" -c \
   exit 1
 fi
 
+# Reinstall in-place: remove the previous application, launcher, and virtual
+# environment, while preserving shared files and other data.
+if [[ -x "$INSTALL_DIR/uninstall.sh" ]]; then
+  echo "Removing previous PocketBeam installation..."
+  POCKETBEAM_INSTALL_DIR="$INSTALL_DIR" \
+  POCKETBEAM_BIN_DIR="$BIN_DIR" \
+  POCKETBEAM_DATA_DIR="$DATA_DIR" \
+    "$INSTALL_DIR/uninstall.sh"
+elif [[ -e "$COMMAND_PATH" || -d "$INSTALL_DIR/server" || -d "$INSTALL_DIR/frontend" || -d "$INSTALL_DIR/venv" ]]; then
+  echo "Removing previous PocketBeam files..."
+  rm -f "$COMMAND_PATH"
+  rm -rf "$INSTALL_DIR/server" "$INSTALL_DIR/frontend" "$INSTALL_DIR/venv"
+  rm -f "$INSTALL_DIR/requirements.txt" "$INSTALL_DIR/uninstall.sh"
+fi
+
 mkdir -p "$INSTALL_DIR" "$BIN_DIR" "$DATA_DIR/storage"
 cp -R "$SOURCE_DIR/server" "$SOURCE_DIR/frontend" "$INSTALL_DIR/"
 cp "$SOURCE_DIR/requirements.txt" "$SOURCE_DIR/uninstall.sh" "$INSTALL_DIR/"
 chmod +x "$INSTALL_DIR/uninstall.sh"
 
-if [[ ! -x "$INSTALL_DIR/venv/bin/python" ]]; then
-  if ! "$python_command" -m venv "$INSTALL_DIR/venv"; then
-    echo "Could not create the virtual environment. Install your system's Python venv package and retry." >&2
-    exit 1
-  fi
+if ! "$python_command" -m venv "$INSTALL_DIR/venv"; then
+  echo "Could not create the virtual environment. Install your system's Python venv package and retry." >&2
+  exit 1
 fi
 
 "$INSTALL_DIR/venv/bin/python" -m pip install --upgrade --disable-pip-version-check \

@@ -20,6 +20,19 @@ For repeatable builds, use the container workflow in
 
 ## 1. Create the source archive
 
+The repository includes a host-side build script:
+
+```bash
+./packaging/build-rpm.sh 1.0.0
+```
+
+The script requires `rpmbuild` and creates one or more versioned RPM files
+under `dist/`, plus `.sha256` files beside them.
+
+Set `POCKETBEAM_RPM_TOPDIR` to override the default `$HOME/rpmbuild` directory.
+
+The manual form is:
+
 Build from the repository parent:
 
 ```bash
@@ -30,6 +43,7 @@ tar \
   --exclude=.git \
   --exclude=.venv \
   --exclude=storage \
+  --exclude=uploads \
   --exclude=dist \
   --exclude='__pycache__' \
   -czf "$HOME/rpmbuild/SOURCES/pocketbeam-${VERSION}.tar.gz" \

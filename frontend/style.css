@@ -28,6 +28,7 @@ button:disabled { opacity: .5; cursor: wait; }
 .qr-panel a { display: inline-block; margin-top: 8px; font-size: .85rem; font-weight: 650; color: #1d4ed8; }
 .qr-panel p { margin-bottom: 0; }
 .server-upload button { margin-top: 12px; }
+.server-upload #serverUploadStats, #uploadStats { margin-top: 6px; min-height: 1.2em; }
 .session-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
 .session-controls .danger { margin-top: 0; }
 #serverProgressBar { height: 100%; width: 0; background: #16a34a; transition: width .15s; }

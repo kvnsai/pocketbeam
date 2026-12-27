@@ -56,19 +56,26 @@ Selections are stored separately:
 
 ### Uploads
 
-`XMLHttpRequest` is used because its `upload.onprogress` event provides upload
-progress. Files are appended with the field name `files` to match the FastAPI
-endpoint.
+The frontend uploads regular files in resumable chunks:
+
+1. `POST /api/uploads/init` (or `/api/admin/uploads/init`).
+2. `PUT /api/uploads/{id}/chunks/{index}` for missing chunks.
+3. `POST /api/uploads/{id}/complete`.
+
+Chunk retries use exponential backoff. Upload workers run in parallel using the
+configured concurrency from `/api/status`, and the UI reports transferred bytes,
+current throughput, and ETA.
+
+Upload IDs are cached in `localStorage`, so interrupted transfers can continue
+from the missing chunk list.
+
+Directory uploads from the admin panel still use multipart form uploads.
 
 ### Downloads
 
-The frontend:
-
-1. Fetches the response with credentials when needed.
-2. Converts it to a Blob.
-3. Creates an object URL.
-4. Clicks a temporary anchor.
-5. Revokes the URL.
+The frontend requests a short-lived download ticket and then navigates the
+browser to the returned URL. The backend streams the file response directly,
+which avoids loading large downloads into JavaScript memory.
 
 ## Adding a control
 
@@ -83,7 +90,7 @@ The frontend:
 
 - Calling an admin endpoint without loopback access.
 - Hiding an element but forgetting its backend permission.
-- Naming a multipart field `file` instead of the current `files`.
+- Mixing chunked upload routes with the legacy multipart endpoint unintentionally.
 - Clearing the wrong client/server selection set.
 - Forgetting to refresh the file list after upload/delete.
 

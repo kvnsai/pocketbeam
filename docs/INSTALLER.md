@@ -15,13 +15,25 @@ XDG `DATA_HOME`, `POCKETBEAM_INSTALL_DIR`, `POCKETBEAM_BIN_DIR`, and
 ## Installer sequence
 
 1. Verify Python 3.11+.
-2. Create installation, binary, and storage directories.
-3. Copy backend and frontend code.
-4. Copy requirements and uninstaller.
-5. Create a virtual environment if missing.
-6. Install Python requirements.
-7. Generate the launcher.
-8. Print storage and PATH information.
+2. Detect a previous installation and uninstall it safely.
+3. Preserve shared data and temporary uploads unless explicitly configured otherwise.
+4. Create clean installation, binary, and storage directories.
+5. Copy backend and frontend code.
+6. Copy requirements and uninstaller.
+7. Create a new virtual environment.
+8. Install Python requirements.
+9. Generate the launcher.
+10. Print storage and PATH information.
+
+Running `./install.sh` again performs an upgrade/reinstall:
+
+```bash
+./install.sh
+```
+
+The previous launcher, server/frontend copy, and virtual environment are
+removed before the new files are installed. Shared storage under `data/` is
+preserved.
 
 ## Launcher
 

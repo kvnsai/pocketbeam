@@ -22,6 +22,19 @@ For repeatable builds, prefer the Podman/Docker workflow in
 
 ## 1. Create package files
 
+The repository includes a host-side build script:
+
+```bash
+./packaging/build-deb.sh 1.0.0
+```
+
+The script requires `dpkg-deb` and creates:
+
+- `dist/pocketbeam_1.0.0_all.deb`
+- `dist/pocketbeam_1.0.0_all.deb.sha256`
+
+The manual form is:
+
 ```bash
 VERSION=1.0.0
 BUILD_DIR="$(pwd)/.package/deb"

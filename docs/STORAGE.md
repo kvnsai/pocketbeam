@@ -88,6 +88,12 @@ Scans run:
 - At the configured interval.
 - On every file-list request.
 
+Incomplete chunked uploads are stored under the upload temporary directory and
+are removed automatically when they exceed `WIFI_SHARE_UPLOAD_STALE_SECONDS`.
+Upload metadata and received-chunk records are persisted in the SQLite database
+configured by `WIFI_SHARE_UPLOAD_DB`, allowing resume state to survive server
+restarts when the browser retains the upload ID.
+
 The lock is process-local and prevents simultaneous sync passes within one
 PocketBeam process.
 

@@ -81,7 +81,7 @@ class AuthManager:
                 return False
             return secrets.compare_digest(supplied_token, self.session.token)
 
-    def heartbeat(self, supplied_token: str | None) -> bool:
+    def touch_session(self, supplied_token: str | None) -> bool:
         with self._lock:
             self._expire_stale_session()
             if not supplied_token or not self.session:
@@ -90,6 +90,9 @@ class AuthManager:
                 return False
             self.session.last_seen_at = time.time()
             return True
+
+    def heartbeat(self, supplied_token: str | None) -> bool:
+        return self.touch_session(supplied_token)
 
     def disconnect(self, supplied_token: str | None) -> bool:
         with self._lock:

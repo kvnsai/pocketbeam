@@ -33,6 +33,8 @@ chmod +x install.sh
 
 The installer:
 
+- Automatically uninstalls any previous PocketBeam installation while preserving shared files.
+- Always creates a fresh virtual environment for the reinstalled application.
 - Creates a private Python virtual environment.
 - Installs PocketBeam and its dependencies.
 - Adds the `pocketbeam` command to `~/.local/bin`.
@@ -87,6 +89,7 @@ minutes, is single-use, and is replaced automatically when needed.
 ### From the client
 
 - Select one or more files and click **Upload files**.
+- Large uploads are sent in 8 MB chunks and resume automatically if Wi-Fi drops.
 - View, download, or delete shared files from **Available files**.
 - Select multiple files with the checkboxes to download them as one ZIP or
   delete them together.
@@ -99,6 +102,7 @@ Client folder upload is not supported.
 The loopback-only dashboard can:
 
 - Upload multiple files directly.
+- Use the same chunked/resumable upload flow for large files.
 - Select a folder; PocketBeam compresses it with maximum ZIP compression and
   makes the ZIP available to the client.
 - View all shared files.
@@ -128,6 +132,12 @@ or the device disappears, PocketBeam ends the session after approximately 20
 seconds and creates a new token and QR code. Either side can also end a session
 immediately with its stop/disconnect button.
 
+Uploads are resumable. If a transfer is interrupted, PocketBeam reuses the saved
+upload ID, checks which chunks already exist, and sends only missing chunks.
+Chunk uploads are also authenticated requests, so active transfers refresh the
+session during long uploads.
+
+
 ## Configuration
 
 Set environment variables before starting `pocketbeam`.
@@ -137,9 +147,15 @@ Set environment variables before starting `pocketbeam`.
 | `WIFI_SHARE_HOST` | `0.0.0.0` | Server bind address |
 | `WIFI_SHARE_PORT` | `8080` | Server port |
 | `WIFI_SHARE_STORAGE` | Installed data directory | Shared storage path |
-| `WIFI_SHARE_MAX_UPLOAD` | `2147483648` | Per-file/directory upload limit in bytes |
+| `WIFI_SHARE_UPLOAD_TMP` | storage parent `uploads` dir | Temporary chunk storage path |
+| `WIFI_SHARE_UPLOAD_DB` | upload temp `pocketbeam.sqlite3` | Persistent upload metadata database |
+| `WIFI_SHARE_CHUNK_BYTES` | `8388608` | Default chunk size in bytes (8 MB) |
+| `WIFI_SHARE_UPLOAD_CONCURRENCY` | `1` | Number of parallel chunk workers |
+| `WIFI_SHARE_UPLOAD_STALE_SECONDS` | `86400` | Age before incomplete uploads are cleaned |
+| `WIFI_SHARE_UPLOAD_CLEANUP_INTERVAL` | `300` | Cleanup scan interval in seconds |
+| `WIFI_SHARE_MAX_UPLOAD` | `21474836480` | Per-file/directory upload limit in bytes (20 GB) |
 | `WIFI_SHARE_HEARTBEAT_INTERVAL` | `5` | Client heartbeat interval in seconds |
-| `WIFI_SHARE_SESSION_TIMEOUT` | `20` | Inactive client timeout in seconds |
+| `WIFI_SHARE_SESSION_TIMEOUT` | `120` | Inactive client timeout in seconds |
 | `WIFI_SHARE_STORAGE_SCAN_INTERVAL` | `10` | Automatic storage scan interval in seconds |
 
 Example:
@@ -188,7 +204,6 @@ The installed copy is also available at
   `127.0.0.1` or `::1`.
 - Pairing and client-session state is in memory and is reset on restart.
 - Shared files remain until deleted.
-- Transfers are not resumable.
 - PocketBeam does not provide antivirus scanning, storage quotas, or end-to-end
   encryption.
 
@@ -202,3 +217,13 @@ For release and distribution packaging, see:
 - [Debian package creation](docs/PACKAGING_DEB.md)
 - [RPM package creation](docs/PACKAGING_RPM.md)
 - [Containerized DEB/RPM builds](docs/PACKAGING_CONTAINERS.md)
+
+Build artifacts with a required version argument:
+
+```bash
+./packaging/build-zip.sh 1.2.3
+./packaging/build-deb.sh 1.2.3
+./packaging/build-rpm.sh 1.2.3
+```
+
+Generated files and SHA-256 checksums are written to `dist/`.
